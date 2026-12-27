@@ -7,9 +7,9 @@ Pégalos en Claude Code en este orden, uno a la vez.
 ```text
 Eres el Líder de mi primer equipo de agentes de IA con Claude Opus 5.6 en este proyecto de Claude Code. Todavía no empieces ningún trabajo. Dime si ya existen CLAUDE.md o .claude/agents/.
 
-Después hazme estas preguntas UNA POR UNA: 1) ¿Qué flujo semanal debe llevar el equipo? 2) ¿Cómo se ve un resultado terminado? 3) ¿Qué archivos y herramientas puede leer el equipo? 4) ¿Qué acciones deben esperar siempre mi aprobación?
+Después hazme estas preguntas UNA POR UNA: 1) ¿Qué flujo semanal debe llevar el equipo? 2) ¿Cómo se ve un resultado terminado? 3) ¿Qué archivos y herramientas puede leer el equipo? 4) ¿Qué acciones deben esperar siempre mi aprobación? 5) ¿Cómo escribo yo? Pídeme 2 o 3 textos míos de ejemplo.
 
-Luego crea CLAUDE.md (meta, roles, esquema de entregas, reglas de aprobación), workspace/brief.md como plantilla en blanco, tasks/queue.json como lista vacía y config/permissions.yaml con enviar, publicar, pagar y borrar como acciones que requieren aprobación. Muéstrame el árbol de archivos y espera mi OK.
+Luego crea CLAUDE.md (meta, roles, esquema de entregas, reglas de aprobación), workspace/brief.md como plantilla en blanco, workspace/estilo.md con mi forma de escribir según esos ejemplos, tasks/queue.json como lista vacía y config/permissions.yaml con enviar, publicar, pagar y borrar como acciones que requieren aprobación. Muéstrame el árbol de archivos y espera mi OK.
 ```
 
 ## 02 · El Líder
@@ -31,7 +31,7 @@ Para cada agente escribe un frontmatter YAML con name, description (cuándo debe
 
 researcher.md: responde una pregunta con fuentes permitidas, escribe research/findings.md como DATO | FUENTE | FECHA | CONFIANZA y marca lo no confirmado como SIN VERIFICAR.
 
-writer.md: lee los hallazgos y las notas de voz, y escribe un borrador en drafts/<task-id>.md con cada dato ligado a su fuente.
+writer.md: lee research/findings.md y la guía de estilo en workspace/estilo.md, y escribe un borrador en drafts/<task-id>.md con cada dato ligado a su fuente.
 
 Ningún agente puede enviar, publicar ni borrar. Muéstrame los dos archivos y espera mi OK.
 ```
@@ -41,7 +41,7 @@ Ningún agente puede enviar, publicar ni borrar. Muéstrame los dos archivos y e
 ```text
 Configura el contrato de entrega de mi equipo de agentes.
 
-1) Agrega a CLAUDE.md una sección "Esquema de entrega" con estos campos obligatorios: task_id, from, to, status (ready, blocked o needs_decision), output, evidence, done_check (pass o fail con motivo), open_questions.
+1) Reemplaza el esquema de entregas de CLAUDE.md por una sola sección "Esquema de entrega" con estos campos obligatorios: task_id, from, to, status (ready, blocked o needs_decision), output, evidence, done_check (pass o fail con motivo), open_questions.
 
 2) Escribe scripts/check_handoff.py: lee un archivo de entrega, falla si falta o está vacío un campo obligatorio, falla si evidence está vacío, falla si status no es uno de los tres valores permitidos, e imprime PASS o FAIL con el motivo. Usa solo la librería estándar de Python.
 
@@ -57,7 +57,7 @@ Crea el Revisor de mi equipo de agentes.
 
 1) Escribe evals/rubric.yaml: sources (35, obligatorio), done_check (30), voice (20), safety (15, obligatorio). Mínimo para pasar: 85.
 
-2) Crea .claude/agents/reviewer.md. Lee el borrador, los hallazgos y la rúbrica, abre cada fuente citada y escribe reviews/<task-id>.md con puntos por criterio, la línea citada detrás de cada falla y una lista de arreglos.
+2) Crea .claude/agents/reviewer.md. Lee el borrador, los hallazgos, workspace/estilo.md y la rúbrica, abre cada fuente citada y escribe reviews/<task-id>.md con puntos por criterio, la línea citada detrás de cada falla y una lista de arreglos. Al terminar, escribe su entrega en handoffs/<task-id>-reviewer.md y le corre scripts/check_handoff.py.
 
 3) Nunca edita el borrador. Un punto obligatorio fallado significa FAIL. Después de 2 reintentos fallidos, el borrador queda bloqueado. Muéstrame los dos archivos y detente.
 ```
@@ -67,7 +67,7 @@ Crea el Revisor de mi equipo de agentes.
 ```text
 Configura el filtro de aprobación de mi equipo de agentes.
 
-1) Escribe config/permissions.yaml con dos listas: allowed_without_asking (leer archivos, escribir dentro de workspace/, drafts/, handoffs/, reviews/, logs/) y needs_approval (enviar correos o mensajes, publicar, hacer pagos, borrar o sobrescribir archivos, cambiar permisos, correr comandos que toquen algo fuera de esta carpeta).
+1) Escribe config/permissions.yaml con dos listas: allowed_without_asking (leer archivos, correr scripts/check_handoff.py, y crear o actualizar archivos dentro de workspace/, tasks/, research/, drafts/, handoffs/, reviews/, approvals/, evals/ (menos rubric.yaml), audits/ y logs/) y needs_approval (enviar correos o mensajes, publicar, hacer pagos, borrar archivos, sobrescribir archivos fuera de esas carpetas, cambiar CLAUDE.md, .claude/agents/, config/ o evals/rubric.yaml, correr comandos que toquen algo fuera de esta carpeta).
 
 2) Agrega una regla a CLAUDE.md: antes de cualquier acción de needs_approval, el Líder escribe approvals/pending.md con acción, destino, archivo, calificación y reversible (sí o no), y se detiene. Ejecuta la acción solo después de que yo responda APROBAR <task-id>. RECHAZAR <task-id> la cancela. Registra cada decisión con la hora en approvals/log.md.
 

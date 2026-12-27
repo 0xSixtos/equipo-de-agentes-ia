@@ -13,7 +13,7 @@ Para cada agente escribe un frontmatter YAML con name, description (cuándo debe
 
 researcher.md: responde una pregunta con fuentes permitidas, escribe research/findings.md como DATO | FUENTE | FECHA | CONFIANZA y marca lo no confirmado como SIN VERIFICAR.
 
-writer.md: lee los hallazgos y las notas de voz, y escribe un borrador en drafts/<task-id>.md con cada dato ligado a su fuente.
+writer.md: lee research/findings.md y la guía de estilo en workspace/estilo.md, y escribe un borrador en drafts/<task-id>.md con cada dato ligado a su fuente.
 
 Ningún agente puede enviar, publicar ni borrar. Muéstrame los dos archivos y espera mi OK.
 ```

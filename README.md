@@ -23,7 +23,7 @@
 
 | # | Prompt | Lo que obtienes |
 |---|---|---|
-| 01 | [Plano del equipo](prompts/01-plano-del-equipo.md) | CLAUDE.md, el resumen, la lista de tareas y los permisos |
+| 01 | [Plano del equipo](prompts/01-plano-del-equipo.md) | CLAUDE.md, tu guía de estilo, el resumen, la lista de tareas y los permisos |
 | 02 | [El Líder](prompts/02-el-lider.md) | La lista de tareas y el resumen |
 | 03 | [Subagentes especialistas](prompts/03-subagentes-especialistas.md) | El Investigador y el Redactor |
 | 04 | [Contrato de entrega](prompts/04-contrato-de-entrega.md) | El esquema de entrega y el script que lo revisa |
@@ -38,6 +38,15 @@
 - El filtro de aprobación son instrucciones que sigue el modelo, no un candado. No le quites a Claude Code sus propios permisos.
 - Los agentes se equivocan. Revisa el resultado antes de enviarlo o publicarlo.
 - Varios agentes gastan más de tu plan que un solo chat.
+
+## Cambios
+
+**27 dic 2026.** Si copiaste los prompts de las imágenes, usa mejor estos:
+
+- 01 y 03: se crea una guía con tu forma de escribir y el Redactor la usa
+- 04: ya no se repite el esquema de entrega
+- 05: el Revisor también deja su archivo de entrega
+- 06: el equipo puede trabajar en sus propias carpetas sin pedirte permiso a cada rato
 
 ## Autor
 
